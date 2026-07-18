@@ -1,0 +1,19 @@
+---
+name: x264
+version: UNKNOWN
+src: https://code.videolan.org/videolan/x264.git
+---
+# Using git, there might be other submodules later
+# If it's a frequently updated git repo without a set version, title it with the tucana version in the for t[version] no minor versions, just append to the major eg 1.1=t11
+TAR_FINAL=x264-t3.tar.xz
+# master?
+COMMIT=373697b467f7cd0af88f1e9e32d4f10540df4687
+# Don't touch
+
+git clone $URL
+cd  $DIR
+git checkout $COMMIT
+rm -r .git
+cd ..
+mv $DIR $(echo $TAR_FINAL | sed 's/.tar.xz//')
+tar -cvpf $TAR_FINAL $(echo $TAR_FINAL | sed 's/.tar.xz//')

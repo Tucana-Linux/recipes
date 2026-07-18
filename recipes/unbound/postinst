@@ -1,0 +1,4 @@
+groupadd -g 88 unbound &&
+useradd -c "Unbound DNS Resolver" -d /var/lib/unbound -u 88 \
+        -g unbound -s /bin/false unbound
+	unbound-anchor

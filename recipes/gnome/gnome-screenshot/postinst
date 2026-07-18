@@ -1,0 +1,2 @@
+gtk3 libcanberra libhandy" > /pkgs/$PACKAGE/depends
+sudo echo "sudo glib-compile-schemas /usr/share/glib-2.0/schemas

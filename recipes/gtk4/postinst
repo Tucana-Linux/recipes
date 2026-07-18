@@ -1,0 +1,3 @@
+tinysparql libvulkan fribidi gdk-pixbuf graphene iso-codes libepoxy libxkbcommon pango pygobject3 wayland-protocols adwaita  gst-plugins-bad gst-plugins-good libvpx hicolor-icons librsvg ffmpeg sassc" > /pkgs/$PACKAGE/depends
+echo "shaderc" > /pkgs/$PACKAGE/make-depends
+sudo echo "glib-compile-schemas /usr/share/glib-2.0/schemas

@@ -1,0 +1,3 @@
+groupadd -g 26 http &&
+useradd -c "nginx user" -d /usr/share/nginx -g http \
+        -s /bin/false -u 26 http

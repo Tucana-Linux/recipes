@@ -1,0 +1,2 @@
+gdk-pixbuf lib32-glib lib32-libjpeg-turbo lib32-libpng" > /pkgs/$PACKAGE/depends
+sudo echo "gdk-pixbuf-query-loaders --update-cache

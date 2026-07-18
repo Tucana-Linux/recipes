@@ -1,0 +1,52 @@
+rootsbindir=/usr/sbin" > configparms
+
+
+CC="gcc -m32" CXX="g++ -m32" \
+../configure                             \
+      --prefix=/usr                      \
+      --build=$(../scripts/config.guess) \
+      --enable-kernel=5.4                \
+      --with-headers=/usr/include \
+      --disable-nscd \
+      --host=i686-pc-linux-gnu \
+      --enable-stack-protector=strong \
+      --disable-werror \
+      --enable-multi-arch                \
+      --libexecdir=/usr/lib32            \
+      --libdir=/usr/lib32 libc_cv_slibdir=/usr/lib32 \
+
+
+
+make  
+
+
+# Install
+sed '/test-installation/s@$(PERL)@echo not running@' -i ../Makefile
+sudo make DESTDIR=$PWD/DESTDIR install
+# Install into new package
+mkdir -p /pkgs/$PACKAGE/usr
+mkdir -p  /pkgs/$PACKAGE/usr/include/gnu/
+mkdir -p /pkgs/$PACKAGE/usr/lib
+# Copy the essential files
+cp -a DESTDIR/usr/lib32 /pkgs/$PACKAGE/usr/
+install -vm644 DESTDIR/usr/include/gnu/{lib-names,stubs}-32.h \
+               /pkgs/$PACKAGE/usr/include/gnu/
+# Make essential symlinks 
+
+ln -sfv usr/lib32 /pkgs/$PACKAGE/lib32
+ln -svf ../lib32/ld-linux.so.2  /pkgs/$PACKAGE/usr/lib/ld-linux.so.2
+
+# Do the same for the host system
+cp -a DESTDIR/usr/lib32 /usr
+install -vm644 DESTDIR/usr/include/gnu/{lib-names,stubs}-32.h \
+               /usr/include/gnu/
+ln -sfv usr/lib32 /lib32
+ln -svf ../lib32/ld-linux.so.2  /lib/ld-linux.so.2
+
+# Add /usr/lib32 to the search path
+mkdir -p /pkgs/$PACKAGE/etc/ld.so.conf.d/
+echo "/usr/lib32" > /pkgs/$PACKAGE/etc/ld.so.conf.d/lib32.conf
+
+cd /pkgs
+# Postinst
+echo "ldconfig

@@ -1,0 +1,3 @@
+protobuf-c gtk4 libsoup3 sqlite" > /pkgs/$PACKAGE/depends
+sudo echo "protobuf-c json-glib librsvg" > /pkgs/$PACKAGE/make-depends
+sudo echo "glib-compile-schemas /usr/share/glib-2.0/schemas

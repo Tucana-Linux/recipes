@@ -1,0 +1,4 @@
+useradd -D --gid 999
+glibc pam" > /pkgs/$PACKAGE/depends
+sudo echo "acl attr bash binutils coreutils diffutils findutils gawk gcc gettext glibc grep libcap make sed pam" > /pkgs/$PACKAGE/make-depends
+sudo echo "pwconv && grpconv && useradd -D --gid 999

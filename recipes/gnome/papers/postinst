@@ -1,0 +1,4 @@
+djvulibre cairo dconf exempi libgcc gdk-pixbuf libarchive nautilus libspelling gtksourceview libtiff pango poppler gtk4 libadwaita" > /pkgs/$PACKAGE/depends
+sudo echo "$PKG_VER" > /pkgs/$PACKAGE/version
+sudo echo "rustc blueprint-compiler appstream" > /pkgs/$PACKAGE/make-depends
+sudo echo "glib-compile-schemas /usr/share/glib-2.0/schemas

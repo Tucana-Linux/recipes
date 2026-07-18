@@ -1,0 +1,4 @@
+graphene gst-plugins-rs gst-plugins-bad gtk4 libadwaita" > /pkgs/$PACKAGE/depends
+sudo echo "blueprint-compiler" > /pkgs/$PACKAGE/make-depends
+sudo echo "$PKG_VER" > /pkgs/$PACKAGE/version
+sudo echo "glib-compile-schemas /usr/share/glib-2.0/schemas

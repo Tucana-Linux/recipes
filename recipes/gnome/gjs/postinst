@@ -1,0 +1,2 @@
+cairo dbus gobject-introspection js140" > /pkgs/$PACKAGE/depends
+sudo echo "glib-compile-schemas /usr/share/glib-2.0/schemas

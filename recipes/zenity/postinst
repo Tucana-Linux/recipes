@@ -1,0 +1,3 @@
+webkitgtk5.0 libadwaita itstool libnotify" > /pkgs/$PACKAGE/depends
+sudo echo ""> /pkgs/$PACKAGE/make-depends
+sudo echo "glib-compile-schemas /usr/share/glib-2.0/schemas

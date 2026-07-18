@@ -1,0 +1,2 @@
+atk gdk-pixbuf pango hicolor-icons" > /pkgs/$PACKAGE/depends
+sudo echo "gtk-query-immodules-2.0 --update-cache

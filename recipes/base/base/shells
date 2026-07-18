@@ -1,0 +1,5 @@
+# A list of shells on the system
+
+/bin/sh
+/bin/bash
+/bin/zsh

@@ -1,0 +1,4 @@
+glibc lvm sqlite runc libtool containerd btrfs-progs pigz docker-buildx" > /pkgs/$PACKAGE/depends
+sudo echo "go" > /pkgs/$PACKAGE/make-depends
+sudo echo "groupadd -g 211 docker &&
+useradd -d /dev/null -c 'Docker Daemon' -g docker -s /bin/false -u 211 docker

@@ -1,0 +1,2 @@
+dbus glib libical" > /pkgs/$PACKAGE/depends
+sudo echo "systemctl enable bluetooth

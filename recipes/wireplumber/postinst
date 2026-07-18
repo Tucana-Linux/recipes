@@ -1,0 +1,4 @@
+pipewire glib systemd lua" > /pkgs/$PACKAGE/depends
+sudo echo "systemctl enable --global pipewire.socket
+systemctl enable --global pipewire-pulse.socket
+systemctl enable --global wireplumber

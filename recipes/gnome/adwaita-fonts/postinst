@@ -1,0 +1,2 @@
+fontconfig" > /pkgs/$PACKAGE/depends
+sudo echo "fc-cache -f

@@ -1,0 +1,9 @@
+getent passwd rsyncd > /dev/null
+
+if [ $? -eq 0 ]; then
+    :
+else
+   groupadd -g 48 rsyncd &&
+   useradd -c "rsyncd Daemon" -m -d /home/rsync -g rsyncd \
+    -s /bin/false -u 48 rsyncd
+fi

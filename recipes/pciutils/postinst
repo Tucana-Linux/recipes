@@ -1,0 +1,2 @@
+glibc" > /pkgs/$PACKAGE/depends
+sudo echo "/usr/sbin/update-pciids

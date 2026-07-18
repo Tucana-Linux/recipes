@@ -1,0 +1,2 @@
+libgudev libusb polkit gobject-introspection" > /pkgs/$PACKAGE/depends
+sudo echo "systemctl enable upower

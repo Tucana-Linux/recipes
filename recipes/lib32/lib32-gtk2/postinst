@@ -1,0 +1,2 @@
+lib32-at-spi2-core lib32-gdk-pixbuf lib32-pango gtk2 hicolor-icons" > /pkgs/$PACKAGE/depends
+sudo echo "gtk-query-immodules-2.0 --update-cache

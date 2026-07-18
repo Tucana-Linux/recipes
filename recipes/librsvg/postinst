@@ -1,0 +1,3 @@
+cairo gdk-pixbuf pango freetype2" > /pkgs/$PACKAGE/depends
+sudo echo "rustc cairo gdk-pixbuf pango freetype2 base-fonts cargo-c" > /pkgs/$PACKAGE/make-depends
+sudo echo "gdk-pixbuf-query-loaders --update-cache && dot -c

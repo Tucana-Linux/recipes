@@ -1,0 +1,2 @@
+p11-kit" > /pkgs/$PACKAGE/depends
+sudo echo "/usr/sbin/make-ca -g --force

@@ -1,0 +1,1 @@
+groupadd -g 64 distcc && useradd -c "Distcc User" -u 64 distcc -g distcc -s /bin/false

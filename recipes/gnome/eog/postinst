@@ -1,0 +1,2 @@
+adwaita exempi gnome-desktop itstool libjpeg-turbo libpeas shared-mime-info gobject-introspection lcms libexif librsvg gtk-doc libportal libheif" > /pkgs/$PACKAGE/depends
+sudo echo "update-desktop-database

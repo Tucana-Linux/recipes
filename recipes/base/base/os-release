@@ -1,0 +1,5 @@
+NAME="Tucana Linux"
+VERSION="$TUCANA_VERSION"
+ID=tucana
+PRETTY_NAME="Tucana GNU/Linux $TUCANA_VERSION"
+VENDOR_NAME="Rahul Chandra"

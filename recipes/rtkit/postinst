@@ -1,0 +1,9 @@
+dbus polkit systemd" > /pkgs/$PACKAGE/depends
+sudo echo "" > /pkgs/$PACKAGE/make-depends
+sudo echo "
+groupadd -g 113 rtkit
+useradd  -c 'Realtime Kit Daemon User' \
+         -d /var/lib/rtkit  \
+         -g rtkit           \
+         -s /bin/false       \
+         -u 113 rtkit

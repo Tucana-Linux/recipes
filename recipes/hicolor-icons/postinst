@@ -1,0 +1,2 @@
+" > /pkgs/$PACKAGE/depends
+sudo echo "sudo gtk-update-icon-cache --force /usr/share/icons/hicolor

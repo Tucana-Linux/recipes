@@ -1,0 +1,48 @@
+---
+name: lib32-systemd
+version: 260.1
+src: https://github.com/systemd/systemd/archive/v{version}/systemd-{version}.tar.gz
+depends: [lib32-openssl, lib32-util-linux, lib32-libcap, lib32-dbus, lib32-glibc, systemd]
+make_depends: [pam, glibc, util-linux, libcap, acl, attr, gnu-efi]
+---
+# Get Package
+
+# Build
+
+export CFLAGS+="-m32"
+export CXXFLAGS+="-m32"
+export PKG_CONFIG="i686-pc-linux-gnu-pkg-config"
+
+sed -i -e 's/GROUP="render"/GROUP="video"/' \
+       -e 's/GROUP="sgx", //' rules.d/50-udev-default.rules.in
+
+mkdir build
+cd build
+
+meson setup --prefix=/usr                 \
+      --buildtype=release           \
+      -Ddefault-dnssec=no           \
+      -Dfirstboot=false             \
+      -Dinstall-tests=false         \
+      -Dldconfig=false              \
+      -Dman=auto                    \
+      -Dsysusers=false              \
+      -Drpmmacrosdir=no             \
+      -Dhomed=false                 \
+      -Duserdb=false                \
+      -Dmode=release                \
+      -Dpamconfdir=/etc/pam.d       \
+      -Dsbat-distro-url=https://github.com/xXTeraXx/Tucana \
+      --libdir=/usr/lib32 \
+      ..      
+      
+ninja
+
+# Install
+mkdir -p $PKG_DIR/usr/lib32
+DESTDIR=$PWD/DESTDIR ninja install
+cp -Rv DESTDIR/usr/lib32/* $PKG_DIR/usr/lib32
+rm -rf DESTDIR
+cp -rpv $PKG_DIR/* /
+# Needed for steam
+ln -sfv /usr/lib32/libudev.so.1 $PKG_DIR/usr/lib32/libudev.so.0

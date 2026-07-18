@@ -1,0 +1,25 @@
+---
+name: ecm
+version: 6.14
+src: https://download.kde.org/stable/frameworks/{version}/extra-cmake-modules-{version}.0.tar.xz
+depends: [cmake]
+---
+# Get Package
+
+# Build
+
+sed -i '/"lib64"/s/64//' kde-modules/KDEInstallDirsCommon.cmake &&
+
+sed -e '/PACKAGE_INIT/i set(SAVE_PACKAGE_PREFIX_DIR "${PACKAGE_PREFIX_DIR}")' \
+    -e '/^include/a set(PACKAGE_PREFIX_DIR "${SAVE_PACKAGE_PREFIX_DIR}")' \
+    -i ECMConfig.cmake.in
+
+mkdir build
+cd build
+cmake -DCMAKE_INSTALL_PREFIX=/usr ..
+
+make 
+
+# Install
+sudo make DESTDIR=$PKG_DIR install
+sudo make install

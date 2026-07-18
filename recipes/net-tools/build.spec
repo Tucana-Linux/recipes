@@ -1,0 +1,20 @@
+---
+name: net-tools
+version: 2.10
+src: https://versaweb.dl.sourceforge.net/project/net-tools/net-tools-{version}.tar.xz
+---
+# Get Package
+
+# Build
+
+export BINDIR='/usr/bin' SBINDIR='/usr/bin' &&
+yes "" | make -j1                           &&
+make DESTDIR=$PWD/install -j1 install       &&
+rm    install/usr/bin/{nis,yp}domainname    &&
+rm    install/usr/bin/{hostname,dnsdomainname,domainname,ifconfig} &&
+rm -r install/usr/share/man/man1            &&
+rm    install/usr/share/man/man8/ifconfig.8 &&
+unset BINDIR SBINDIR
+
+# Install
+mkdir -p $PKG_DIR

@@ -1,0 +1,2 @@
+groupadd -g 40 mariadb &&
+useradd -c "MariaDB Server" -d /srv/mariadb -g mariadb -s /bin/false -u 40 mariadb

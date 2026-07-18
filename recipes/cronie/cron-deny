@@ -1,0 +1,1 @@
+# needed so users outside of cron.allow can use the cron daemon
