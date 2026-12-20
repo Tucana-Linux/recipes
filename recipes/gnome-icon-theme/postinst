@@ -1,2 +1,0 @@
-" > /pkgs/$PACKAGE/depends
-sudo echo "gtk-update-icon-cache --force /usr/share/icons/gnome
