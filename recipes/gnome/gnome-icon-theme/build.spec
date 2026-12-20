@@ -1,7 +1,7 @@
 ---
 name: gnome-icon-theme
 version: 3.12.0
-src: https://download.gnome.org/sources/gnome-icon-theme/{version}/gnome-icon-theme-{version}.tar.xz
+src: https://download.gnome.org/sources/gnome-icon-theme/{major}/gnome-icon-theme-{version}.tar.xz
 ---
 # Get Package
 
