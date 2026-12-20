@@ -1,0 +1,5 @@
+name: "Tucana Mainline"
+#upstream_repos:
+mirrors:
+ - "https:/repo.tucanalinux.org/"
+ - "https://ftp.osuosl.org/tucana/development/mercury"
