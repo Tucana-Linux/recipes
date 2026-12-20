@@ -1,5 +1,5 @@
 ---
-name: perl-io-string
+name: perl-io-socket-ssl
 version: 2.098
 src: https://www.cpan.org/authors/id/S/SU/SULLR/IO-Socket-SSL-{version}.tar.gz
 depends: [perl, perl-net-ssleay, URI]
